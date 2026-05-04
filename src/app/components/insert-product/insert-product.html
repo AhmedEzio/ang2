@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Add New Product</h2>
+
+          <!-- Success Alert -->
+          @if (successMsg) {
+            <div class="alert alert-success">{{ successMsg }}</div>
+          }
+
+          <!-- Error Alert -->
+          @if (errorMsg) {
+            <div class="alert alert-danger">{{ errorMsg }}</div>
+          }
+
+          <form [formGroup]="insertForm" (ngSubmit)="onSubmit()">
+
+            <!-- Product Name -->
+            <div class="mb-3">
+              <label class="form-label">Product Name</label>
+              <input type="text" class="form-control" formControlName="name"
+                [ngClass]="{ 'is-invalid': name?.invalid && name?.touched, 'is-valid': name?.valid }" />
+              <div class="invalid-feedback">
+                @if (name?.errors?.['required']) { <span>Name is required.</span> }
+                @if (name?.errors?.['minlength']) { <span>Name must be at least 2 characters.</span> }
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input type="number" class="form-control" formControlName="price"
+                [ngClass]="{ 'is-invalid': price?.invalid && price?.touched, 'is-valid': price?.valid }" />
+              <div class="invalid-feedback">
+                @if (price?.errors?.['required']) { <span>Price is required.</span> }
+                @if (price?.errors?.['min']) { <span>Price must be greater than 0.</span> }
+              </div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" class="form-control" formControlName="quantity"
+                [ngClass]="{ 'is-invalid': quantity?.invalid && quantity?.touched, 'is-valid': quantity?.valid }" />
+              <div class="invalid-feedback">
+                @if (quantity?.errors?.['required']) { <span>Quantity is required.</span> }
+                @if (quantity?.errors?.['min']) { <span>Quantity cannot be negative.</span> }
+              </div>
+            </div>
+
+            <!-- Image URL -->
+            <div class="mb-3">
+              <label class="form-label">Image URL</label>
+              <input type="text" class="form-control" formControlName="imgUrl"
+                [ngClass]="{ 'is-invalid': imgUrl?.invalid && imgUrl?.touched, 'is-valid': imgUrl?.valid }" />
+              <div class="invalid-feedback">
+                @if (imgUrl?.errors?.['required']) { <span>Image URL is required.</span> }
+              </div>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <select class="form-select" formControlName="catId"
+                [ngClass]="{ 'is-invalid': catId?.invalid && catId?.touched, 'is-valid': catId?.valid }">
+                <option [ngValue]="null">-- Select Category --</option>
+                @for (cat of categories; track cat.id) {
+                  <option [ngValue]="cat.id">{{ cat.name }}</option>
+                }
+              </select>
+              <div class="invalid-feedback">
+                @if (catId?.errors?.['required']) { <span>Category is required.</span> }
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100" [disabled]="insertForm.invalid">
+              Add Product
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

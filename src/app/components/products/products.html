@@ -1,0 +1,109 @@
+<h1>{{prophome.nameStore}}</h1>
+<img [src]="prophome.imgStore" class="w-25" alt="...">
+<h3>{{ cardNumber | credit }}</h3>
+<h2>Total: {{ totalprice | currency }}</h2>
+
+
+@if (successMsg) {
+  <div class="alert alert-success alert-dismissible fade show">
+    {{ successMsg }}
+  </div>
+}
+
+<!-- Products Grid -->
+<div class="container row row-cols-4 g-4 mt-2">
+  @for (prd of filteredprd; track prd.id) {
+    <div class="row-cols-1" appHighlight [class.bg-warning]="prd.quantity == 1">
+      <div class="card">
+        <img [src]="prd.imgUrl" class="card-img-top bg-primary" alt="...">
+        <div class="card-body">
+          <h5 class="card-title" appChange changes="green">{{prd.name}}</h5>
+          <p class="card-text">price {{ prd.price | currency:'USD' }}</p>
+          <p class="card-text">quantity {{prd.quantity}}</p>
+
+          <input type="number" #countinput>
+          <button class="btn btn-success mb-2" (click)="buy(countinput.value, prd.price, prd)" [disabled]="prd.quantity==0">
+            Buy
+          </button>
+          <button class="btn btn-primary mb-2 ms-1" (click)="addtocartChild(prd)">
+            Add to cart
+          </button>
+
+          <button class="btn btn-warning btn-sm me-1" (click)="openEditModal(prd)">
+             Edit
+          </button>
+
+      
+          <button class="btn btn-danger btn-sm" (click)="deleteProduct(prd)">
+             Delete
+          </button>
+
+          @switch (prd.quantity) {
+            @case (0) { <p class="text-black">out of stock</p> }
+            @case (1) { <p class="text-danger">last one item</p> }
+            @case (2) { <p class="text-warning">last two item</p> }
+            @default { <p class="text-success">in stock</p> }
+          }
+
+          <a [routerLink]="['/order/', prd.id]" class="btn btn-info btn-sm">Details</a>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<h3>Date: {{ today | date:'medium' }}</h3>
+
+<!--  Edit Modal -->
+@if (selectedProduct && editForm) {
+  <div class="modal-backdrop show" style="opacity:0.5; position:fixed; top:0; left:0; width:100%; height:100%; background:#000; z-index:999;"></div>
+  <div class="modal d-block" style="z-index:1000;" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Product: {{ selectedProduct.name }}</h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="editForm">
+
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" formControlName="name"
+                [ngClass]="{'is-invalid': editForm.get('name')?.invalid && editForm.get('name')?.touched}" />
+              <div class="invalid-feedback">Name is required (min 2 chars)</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input type="number" class="form-control" formControlName="price"
+                [ngClass]="{'is-invalid': editForm.get('price')?.invalid && editForm.get('price')?.touched}" />
+              <div class="invalid-feedback">Price must be greater than 0</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input type="number" class="form-control" formControlName="quantity"
+                [ngClass]="{'is-invalid': editForm.get('quantity')?.invalid && editForm.get('quantity')?.touched}" />
+              <div class="invalid-feedback">Quantity cannot be negative</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Image URL</label>
+              <input type="text" class="form-control" formControlName="imgUrl"
+                [ngClass]="{'is-invalid': editForm.get('imgUrl')?.invalid && editForm.get('imgUrl')?.touched}" />
+              <div class="invalid-feedback">Image URL is required</div>
+            </div>
+
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+          <button class="btn btn-success" (click)="saveEdit()" [disabled]="editForm.invalid">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

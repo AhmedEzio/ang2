@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "dell",
+      "price": 1000,
+      "quantity": 0,
+      "imgUrl": "https://picsum.photos/300",
+      "catId": 1
+    },
+    {
+      "id": "2",
+      "name": "dell2",
+      "price": 1000,
+      "quantity": 5,
+      "imgUrl": "https://picsum.photos/300",
+      "catId": 1
+    },
+    {
+      "id": "3",
+      "name": "phone",
+      "price": 1000,
+      "quantity": 2,
+      "imgUrl": "https://picsum.photos/300",
+      "catId": 2
+    },
+    {
+      "id": "4",
+      "name": "phon2",
+      "price": 1000,
+      "quantity": 15,
+      "imgUrl": "https://picsum.photos/300",
+      "catId": 2
+    },
+    {
+      "id": "5",
+      "name": "tap",
+      "price": 1000,
+      "quantity": 20,
+      "imgUrl": "https://picsum.photos/300",
+      "catId": 3
+    },
+    {
+      "id": "6",
+      "name": "dell",
+      "price": 1000,
+      "quantity": 25,
+      "imgUrl": "https://picsum.photos/300",
+      "catId": 3
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Laptop"
+    },
+    {
+      "id": "2",
+      "name": "Phone"
+    },
+    {
+      "id": "3",
+      "name": "Tablet"
+    }
+  ],
+  "users": [
+    {
+      "fname": "ahmed",
+      "lname": "ahmed",
+      "email": "ahmed@ahmed.com",
+      "password": "123",
+      "id": "btCKehh1Rdc"
+    },
+    {
+      "lname": "",
+      "fname": "12345",
+      "email": "a",
+      "password": "a",
+      "id": "yDpE4pgbFUU"
+    },
+    {
+      "lname": "",
+      "fname": "12345",
+      "email": "a",
+      "password": "a",
+      "id": "EYMZJOSVRmU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
